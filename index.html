@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Operations</title>
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="text-center mt-5 ">
+        <h1 class="tittle">Bookmarker</h1>
+        
+    </div>
+
+    <div class="border-dash w-100 mt-5  container"></div>
+    <div class="text-center mt-3 ">
+<h2>
+    <i class="fa-solid fa-bookmark"></i>  Bookmark your favorite sites <i class="fa-solid fa-bookmark"></i>
+</h2>
+    </div>
+    <div class="crud-display container">
+
+        <div class="mb-3">
+            <label for="siteName" class="form-label"><i class="fa-solid fa-book-bookmark"></i><b> Site Name</b></label>
+            <input oninput="validateInput(this)" type="text" class="form-control" id="siteName" placeholder="Bookmark Name">
+          </div>
+
+          <div class="mb-3">
+            <label for="siteUrl" class="form-label"> <i class="fa-solid fa-link"></i> <b> Site URL</b></label>
+            <input oninput="validateInput(this)" type="url" class="form-control" id="siteUrl" placeholder="Website URL">
+          </div>
+
+             <div class="text-center">
+          <button  onclick="createWebsite()" type="button" class="btn px-5 ">Submit</button>
+           </div>
+           <div class="border-dash w-100 mt-4 "></div>
+    </div>
+    <div class="crud-table container mt-3 d-flex justify-content-center  ">
+        <table class="table text-center">
+            <thead>
+              <tr>
+                <th scope="col">Index</th>
+                <th scope="col">Website Name</th>
+                <th scope="col">Visit</th>
+                <th scope="col">Delete</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <!-- <tr >
+                <td scope="row">1</td>
+                <td>Mark</td>
+                <td><button type="button" class="btn btn-visit">
+                     <i class="fa-solid fa-eye"></i>  Visit</button>
+                </td>
+                <td>
+                    <button type="button"  class="btn btn-delete"> <i class="fa-solid fa-trash"></i>  Delete</button>
+                </td> -->
+              </tr>
+           
+            </tbody>
+          </table>
+    </div>
+
+    <div id="errorModal" class="modal-backdrop ">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <span class="close-btn" onclick="closeModal()">
+                    &times; </span>
+            </div>
+    
+            <div class="modal-body">
+                <p class="main-message">Site Name or Url is not valid. Please follow the rules below:</p>
+                
+                <div class="rules-list">
+                    <p><span class="error-icon"> &otimes;</span> Site name must contain at least 3 characters</p>
+                    <p><span class="error-icon">&otimes;</span> Site URL must be a valid one</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+</html>
